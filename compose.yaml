@@ -1,0 +1,36 @@
+services:
+  source:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${LAB_DB_PASSWORD:?Copy .env.example to .env}
+      MARIADB_DATABASE: cafe_db
+    volumes:
+      - ./sql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./sql/002_seed.sql:/docker-entrypoint-initdb.d/002_seed.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  target:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${LAB_DB_PASSWORD:?Copy .env.example to .env}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  runner:
+    image: mariadb:10.11
+    entrypoint: ["bash", "/project/scripts/local-demo.sh"]
+    environment:
+      LAB_DB_PASSWORD: ${LAB_DB_PASSWORD:?Copy .env.example to .env}
+    volumes:
+      - .:/project
+    working_dir: /project
+    depends_on:
+      source:
+        condition: service_healthy
+      target:
+        condition: service_healthy

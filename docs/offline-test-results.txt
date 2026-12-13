@@ -1,0 +1,16 @@
+test_hours (test_project.Costs.test_hours) ... ok
+test_month (test_project.Costs.test_month) ... ok
+test_negative (test_project.Costs.test_negative) ... ok
+test_zero (test_project.Costs.test_zero) ... ok
+test_bash_syntax (test_project.Scripts.test_bash_syntax) ... ok
+test_dump_failure (test_project.Scripts.test_dump_failure) ... ok
+test_existing_schema_refusal (test_project.Scripts.test_existing_schema_refusal) ... ok
+test_import_failure (test_project.Scripts.test_import_failure) ... ok
+test_migration_success (test_project.Scripts.test_migration_success) ... ok
+test_validation_mismatch (test_project.Scripts.test_validation_mismatch) ... ok
+test_validation_pass (test_project.Scripts.test_validation_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.093s
+
+OK

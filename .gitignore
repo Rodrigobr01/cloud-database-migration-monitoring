@@ -1,0 +1,10 @@
+.env
+*.cnf
+*.sql.gz
+backups/
+*.tfstate*
+.terraform/
+*.tfvars
+*.tfplan
+__pycache__/
+*.pyc

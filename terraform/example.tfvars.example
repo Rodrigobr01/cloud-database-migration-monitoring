@@ -1,0 +1,9 @@
+# Replace placeholders only in a disposable AWS account after approval.
+vpc_id                   = "vpc-REPLACE"
+source_security_group_id = "sg-REPLACE"
+engine_version           = "10.11.REPLACE"
+private_subnets = {
+  a = { cidr = "10.200.2.0/23", az = "us-west-2a" }
+  b = { cidr = "10.200.10.0/23", az = "us-west-2b" }
+}
+allow_provisioning = false

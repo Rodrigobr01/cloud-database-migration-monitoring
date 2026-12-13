@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=LR, bgcolor="#f8fafc", pad="0.35", nodesep=".45", ranksep=".6", labelloc=t, label="CLOUD DATABASE MIGRATION & MONITORING  |  AWS target design", fontname="DejaVu Sans", fontsize=18];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, color="#b0bec5", fillcolor="white", margin=".17,.12"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#475569"];
+subgraph cluster_vpc { label="Existing VPC"; color="#64748b"; style="rounded,dashed";
+subgraph cluster_src { label="Existing EC2 / application subnet"; color="#f59e0b"; app [label="Application\nEC2 / source SG",fillcolor="#fff7ed"]; local [label="Source MariaDB\ncafe_db",shape=cylinder]; dump [label="Logical backup\nSQL + SHA-256"]; app -> local [label="before"]; local -> dump [label="export"]; }
+subgraph cluster_db { label="Isolated database subnets · two AZs"; color="#2563eb"; rds [label="Private RDS MariaDB\nSingle-AZ / TLS / encrypted",shape=cylinder,fillcolor="#dbeafe"]; az2 [label="Second AZ subnet\nNo standby in Single-AZ",fillcolor="#eff6ff"]; }
+dump -> rds [label="import TCP 3306"]; app -> rds [label="after cutover / TLS",color="#16a34a",penwidth=2];
+}
+ssm [label="SSM Parameter Store\nEndpoint at cutover",fillcolor="#f3e8ff"]; sm [label="Secrets Manager\nManaged master secret",fillcolor="#f3e8ff"]; cw [label="CloudWatch\nCPU alarm + DB metrics",fillcolor="#e0f2fe"];
+ssm -> app [style=dashed,label="config"]; sm -> rds [style=dashed]; rds -> cw [label="metrics"];
+}
